@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* SVG Canvas */
+svg {
+  display: block;
+}
+
+/* Subtle distributed-mesh connector lines */
+.mesh-link {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.14);
+  stroke-width: 2.5px;
+  stroke-dasharray: 8 12;
+  animation: flow 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+/* Card Typography & Polish */
+div.card {
+  margin: 0;
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, transparent 28%),
+    var(--surface);
+  border-radius: 4px;
+}
+
+.node-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--accent-2);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+h2, h3, h4, ul, p {
+  margin: 0;
+  padding: 0;
+}
+
+h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+ul {
+  font-size: 17px;
+  line-height: 1.38;
+  color: #cbd5e1;
+  margin: 4px 0 0 18px;
+}
+
+ul li {
+  margin-bottom: 7px;
+}
+
+ul.tight {
+  font-size: 16px;
+  line-height: 1.32;
+}
+
+ul.tight li {
+  margin-bottom: 5px;
+}
+
+strong, .metric {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.metric {
+  color: var(--accent-2);
+}
+
+p.compact {
+  font-size: 17.5px;
+  line-height: 1.42;
+  color: #cbd5e1;
+  margin-top: 8px;
+}
+
+p.sub {
+  font-size: 16px;
+  line-height: 1.38;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+}
+
+p.links {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+}
+
+.contact address {
+  font-family: 'JetBrains Mono', monospace;
+  font-style: normal;
+  font-size: 16.5px;
+  line-height: 1.75;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Interactive Letter Paths & Spotlight Focus */
+g.node {
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+/* Dim non-focused nodes when hovering or pinning a node */
+svg:has(g.node:hover) g.node:not(:hover):not(.active),
+svg.has-active g.node:not(.active):not(:hover) {
+  opacity: 0.35;
+}
+
+svg g.node path.letter {
+  fill: rgba(56, 189, 248, 0.025);
+  stroke: #e2e8f0;
+  transition:
+    d 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 0.35s ease,
+    fill 0.45s ease,
+    filter 0.35s ease;
+  stroke-width: 7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+g.node:hover path.letter,
+g.node.active path.letter {
+  fill: rgba(10, 16, 29, 0.75);
+  stroke: url(#accent-grad);
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.38));
+}
+
+foreignObject {
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0s, opacity 0.55s ease;
+}
+
+g.node:hover foreignObject,
+g.node.active foreignObject {
+  visibility: visible;
+  opacity: 1;
+}
+
+a {
+  pointer-events: none;
+  transition: 0s pointer-events;
+}
+
+@keyframes delay-pointer-events {
+  0%, 99% {
+    pointer-events: none;
+  }
+}
+
+g.node:hover a,
+g.node.active a {
+  animation: delay-pointer-events 0.1s linear;
+  pointer-events: auto;
+}
+
+rect.hitbox {
+  stroke: none;
+  fill: none;
+  pointer-events: all;
+}
+
+/* Shape Morphs */
+#s_0:hover path.letter,
+#s_0.active path.letter {
+  d: path("M 0 0 h 400 v 125 h 0 v 125 h 0 v 250 h -400 v -125 h 0 v -125 h 0 v -250");
+}
+
+#h_0:hover path.letter,
+#h_0.active path.letter {
+  d: path("M 400 0 h 133 l 0 0 h 134 l 133 0 v 500 h -57 l 0 0 h -114 l 0 0 h -229 v -500");
+}
+
+#v_0:hover path.letter,
+#v_0.active path.letter {
+  d: path("M 800 100 h 133 l 67 0 l 67 0 h 133 l 0 400 h -400 l 0 -400");
+}
+
+#e_0:hover path.letter,
+#e_0.active path.letter {
+  d: path("M 1200 100 h 400 v 80 h 0 v 80 h 0 v 80 h 0 v 80 h 0 v 80 h -400 v -400");
+}
+
+#t_0:hover path.letter,
+#t_0.active path.letter {
+  d: path("M 1725 0 h 150 l 125 0 l 0 125 v 75 l 0 75 v 75 l 0 75 v 75 h -275 l -125 0 v -125 l 0 -125 v -125 l 0 -125 l 125 0");
+}
+
+#g_0:hover path.letter,
+#g_0.active path.letter {
+  d: path("M 0 600 h 400 v 100 h 0 v 100 h 0 v 0 h 0 v 200 h -400 v -400");
+}
+
+#h_1:hover path.letter,
+#h_1.active path.letter {
+  d: path("M 400 500 h 133 l 0 0 h 134 l 133 0 v 500 h -57 l 0 0 h -114 l 0 0 h -229 v -500");
+}
+
+#a_0:hover path.letter,
+#a_0.active path.letter {
+  d: path("M 800 600 h 400 v 400 h -133 v 0 h -134 v 0 h -133 v -400 m 400 0 h 0 v 400 h -400 v -400");
+}
+
+#r_0:hover path.letter,
+#r_0.active path.letter {
+  d: path("M 1200 600 h 400 v 200 h 0 l 0 200 h -133 l 0 0 h -134 v 0 h -133 v -400 m 400 0 h 0 v 400 h -400 v -400");
+}
+
+#e_1:hover path.letter,
+#e_1.active path.letter {
+  d: path("M 1600 600 h 400 v 80 h 0 v 80 h 0 v 80 h 0 v 80 h 0 v 80 h -400 v -400");
+}
+
+@media (orientation: landscape) {
+  svg {
+    min-width: 100vw;
+    max-height: calc(100vh / 1032 * 2032);
+  }
+}
+
+@media (orientation: portrait) {
+  svg {
+    width: 100vw;
+  }
+}
